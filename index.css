@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-accent: #FF6B00;
+  --color-ink: #1A1A1A;
+  --color-paper: #FFFFFF;
+  --color-muted: #F3F4F6;
+  --color-border: #E5E7EB;
+  
+  --radius-bento-xl: 12px;
+  --radius-bento-lg: 8px;
+  --radius-bento-md: 6px;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-ink bg-white antialiased;
+  }
+}
+
+@layer components {
+  .max-container {
+    @apply max-w-[1200px] mx-auto px-6 lg:px-10;
+  }
+
+  .btn-bento {
+    @apply bg-accent text-white px-6 py-3 rounded-full font-bold text-sm uppercase transition-all hover:brightness-110 active:scale-95;
+  }
+
+  .category-pill {
+    @apply bg-white border border-border px-5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer hover:border-accent hover:text-accent;
+  }
+
+  .product-box {
+    @apply bg-white border border-[#F1F1F1] rounded-bento-lg p-3 transition-all duration-300 hover:shadow-[0_10px_20px_rgba(0,0,0,0.05)];
+  }
+}
+
+/* Hide scrollbar for category nav */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
